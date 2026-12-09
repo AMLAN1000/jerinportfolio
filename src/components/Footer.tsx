@@ -2,7 +2,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { links, navItems, profile } from "@/data/profile";
 import { sparkleBurst } from "./fx";
 import { ArrowUp, Check, Copy, Download, Linkedin, Mail } from "./icons";
-import { Sprig } from "./Hero";
 
 /** Live local time in Dhaka. Rendered only after mount so the prerendered HTML stays stable. */
 const DhakaTime = () => {
@@ -33,8 +32,6 @@ const Footer = () => {
 
   return (
     <footer className="relative isolate mt-10 overflow-hidden border-t border-border bg-secondary/40">
-      <Sprig className="absolute -bottom-10 right-[4%] -z-10 h-72 w-56 -rotate-12 text-primary/25" />
-
       <div className="wrap pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>

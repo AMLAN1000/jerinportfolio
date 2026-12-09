@@ -74,13 +74,7 @@
 .uline { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .4s ease, color .3s; }
 .uline:hover { background-size: 100% 1px; }
 
-/* Botanical line art draws itself in */
-.draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.js .draw path { stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.45,.05,.3,1) forwards; }
-.js .draw path:nth-child(2n) { animation-delay: .35s; }
-.js .draw path:nth-child(3n) { animation-delay: .7s; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .js .draw path { animation: none; stroke-dashoffset: 0; } }
+
 
 @media print { header, .no-print { display: none !important; } }
 
@@ -115,3 +109,6 @@ dialog.qv[open]::backdrop { animation: qv-fade .35s ease; }
 @keyframes mask-rise { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .mask-rise > span { display: inline-block; }
+/* Scroll cue: a short line travelling down a hairline */
+.scroll-cue { animation: scroll-cue 2.2s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes scroll-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(260%); } }

@@ -16,7 +16,7 @@ export const profile = {
   availability: "Open to new opportunities",
   headline: "Thoughtful client care, from first inquiry to final delivery.",
   intro:
-    "I'm a client relations professional based in Dhaka, with experience in customer relationship management, order coordination and sales support. I communicate clearly in English and Bengali, and I care about every customer feeling heard.",
+    "Experienced in customer relationship management, order coordination and sales support. I communicate clearly in English and Bengali, and I care about every customer feeling heard.",
   summary:
     "Organized, proactive and detail-oriented professional with a Bachelor's degree in English and hands-on experience in customer relations, order coordination and one-to-one client consulting. I manage schedules, respond to inquiries, keep records and reports accurate, and handle sensitive information with care. Fluent in English and Bengali, I communicate clearly and calmly, and I enjoy turning customer concerns into resolved, satisfied relationships.",
   languages: [

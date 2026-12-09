@@ -3,70 +3,25 @@ import { Magnetic } from "./fx";
 import { openQuickView } from "./QuickView";
 import { ArrowRight, Download, Linkedin, Mail } from "./icons";
 
-/** Fine-line botanical sprig. Each path draws itself in on load (see .draw in index.css). */
-export const Sprig = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className={`draw ${className}`} aria-hidden="true">
-    <path pathLength={1} d="M100 252C95 190 110 130 96 18" />
-    <path pathLength={1} d="M98 204C70 194 55 174 52 152C75 160 92 178 98 204Z" />
-    <path pathLength={1} d="M100 172C128 162 142 142 146 120C122 128 106 146 100 172Z" />
-    <path pathLength={1} d="M99 132C76 120 66 102 66 82C86 92 97 110 99 132Z" />
-    <path pathLength={1} d="M98 96C118 87 128 71 130 54C112 62 100 77 98 96Z" />
-    <path pathLength={1} d="M97 56C84 47 80 35 82 22C93 30 98 42 97 56Z" />
-    <path pathLength={1} d="M52 152C62 166 78 180 98 204M146 120C134 134 118 150 100 172M66 82C76 96 88 112 99 132M130 54C118 66 106 80 98 96" />
-  </svg>
-);
-
 const job = experience[0];
 const degree = education[0];
 
-const rows = [
-  { k: "Most recent", v: `${job.role.replace(/ \(.*\)/, "")}, ${job.company}` },
-  { k: "Education", v: `${degree.degree}, ${degree.school}` },
-  { k: "Languages", v: profile.languages.map((l) => l.name).join(" & ") },
-  { k: "Based in", v: profile.location },
+const facts = [
+  { k: "Most recent", v: job.role.replace(/ \(.*\)/, ""), sub: job.company },
+  { k: "Education", v: degree.degree, sub: degree.school },
+  { k: "Languages", v: profile.languages.map((l) => l.name).join(" & "), sub: "Fluent · Native" },
 ];
 
-/** Flat profile panel: label/value rows separated by hairlines, like the header block of a printed CV. */
-const ProfileCard = () => (
-  <div className="rise relative mx-auto w-full max-w-[430px] lg:mx-0 lg:ml-auto" style={{ animationDelay: ".45s" }}>
-    <Sprig className="absolute -right-6 -top-24 h-56 w-44 rotate-[18deg] text-primary/35" />
-    <div className="relative rounded-xl border border-border bg-card/90 px-7 py-6 backdrop-blur-sm sm:px-8">
-      <div className="flex items-center justify-between gap-3 pb-5">
-        <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Profile</p>
-        <p className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
-          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          </span>
-          {profile.availability}
-        </p>
-      </div>
-
-      <dl>
-        {rows.map(({ k, v }, i) => (
-          <div key={k} className="rise grid grid-cols-[104px_minmax(0,1fr)] gap-4 border-t border-border py-3.5" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
-            <dt className="pt-0.5 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
-            <dd className="text-[15px] leading-snug">{v}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <button
-        type="button"
-        onClick={openQuickView}
-        className="group/btn flex w-full items-center justify-between border-t border-border pt-5 text-[15px] font-medium transition-colors hover:text-primary"
-      >
-        <span className="uline">Profile at a glance</span>
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-border transition-all duration-300 group-hover/btn:border-primary group-hover/btn:bg-primary group-hover/btn:text-primary-foreground">
-          <ArrowRight width={16} height={16} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-        </span>
-      </button>
-    </div>
-  </div>
-);
-
+/**
+ * Hero fits one screen: name on a single line (sized by both width and height),
+ * a drawn rule, then the intro + actions on the left and three key facts on the right.
+ */
 const Hero = () => (
-  <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden pb-20 pt-32 sm:pt-40">
+  <section
+    id="top"
+    aria-labelledby="hero-title"
+    className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pb-16 pt-28 [@media(min-height:781px)]:pb-28"
+  >
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="texture absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)]" />
       <div className="absolute -left-40 -top-40 h-[520px] w-[520px] animate-float-slow rounded-full bg-primary/[0.07] blur-3xl" />
@@ -76,26 +31,33 @@ const Hero = () => (
     <div className="wrap">
       <p className="eyebrow rise">
         <span className="h-px w-8 bg-primary/50" aria-hidden="true" />
-        <span>{profile.role}<span className="hidden sm:inline"> · {profile.location}</span></span>
+        <span>
+          {profile.role}
+          <span className="hidden sm:inline"> · {profile.location}</span>
+        </span>
       </p>
-      {/* Full name on a single line, sized to the viewport so it never wraps. */}
-      <h1 id="hero-title" className="mt-6 whitespace-nowrap text-[clamp(1.9rem,8.6vw,8rem)] leading-none tracking-[-0.01em]">
+
+      {/* Full name on one line; capped by width and height so it never wraps or pushes the actions off-screen. */}
+      <h1
+        id="hero-title"
+        className="mt-5 whitespace-nowrap text-[clamp(1.9rem,min(8.6vw,15vh),8rem)] leading-none tracking-[-0.01em]"
+      >
         <span className="mask mask-rise">
           <span>
             {profile.firstNames} <em className="accent-text font-medium">{profile.lastName}</em>
           </span>
         </span>
       </h1>
-      <div className="line-in mt-8 h-px w-full bg-gradient-to-r from-border via-border to-transparent" aria-hidden="true" />
+      <div className="line-in mt-[clamp(1.25rem,3vh,2rem)] h-px w-full bg-border" aria-hidden="true" />
 
-      <div className="mt-12 grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-20">
+      <div className="mt-[clamp(1.75rem,5vh,3.25rem)] grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-24">
         <div className="rise" style={{ animationDelay: ".3s" }}>
-          <p className="max-w-xl font-display text-[1.75rem] font-medium italic leading-snug text-foreground/85 sm:text-[2.1rem]">
+          <p className="max-w-xl text-balance font-display text-[1.6rem] font-medium italic leading-snug text-foreground/85 sm:text-[1.9rem]">
             {profile.headline}
           </p>
-          <p className="mt-5 max-w-xl text-[16.5px] text-muted-foreground">{profile.intro}</p>
+          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground">{profile.intro}</p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
               <a href="#contact" className="btn-primary">
                 <Mail width={18} height={18} /> Get in touch
@@ -109,16 +71,48 @@ const Hero = () => (
               target="_blank"
               rel="noopener noreferrer me"
               aria-label="LinkedIn profile"
-              className="hidden h-12 w-12 place-items-center rounded-full border border-foreground/15 transition-all sm:grid hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
+              className="hidden h-12 w-12 place-items-center rounded-full border border-foreground/15 transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary sm:grid"
             >
               <Linkedin />
             </a>
           </div>
         </div>
 
-        <ProfileCard />
+        <div className="hidden lg:block">
+          <dl>
+            {facts.map((f, i) => (
+              <div key={f.k} className="rise border-t border-border py-3 first:border-t-0 first:pt-0" style={{ animationDelay: `${0.45 + i * 0.12}s` }}>
+                <dt className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-primary">{f.k}</dt>
+                <dd className="mt-1 font-display text-[1.3rem] font-semibold leading-tight">{f.v}</dd>
+                <dd className="text-[14px] text-muted-foreground">{f.sub}</dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            onClick={openQuickView}
+            className="rise group mt-2 inline-flex items-center gap-2 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-primary"
+            style={{ animationDelay: ".85s" }}
+          >
+            <span className="uline">Profile at a glance</span>
+            <ArrowRight width={16} height={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+        </div>
       </div>
     </div>
+
+    {/* Scroll cue */}
+    <a
+      href="#about"
+      aria-label="Scroll to About"
+      className="rise absolute inset-x-0 bottom-6 mx-auto hidden w-fit flex-col [@media(max-height:780px)]:!hidden items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground transition-colors hover:text-primary sm:flex"
+      style={{ animationDelay: "1.1s" }}
+    >
+      Scroll
+      <span className="relative block h-10 w-px overflow-hidden bg-border">
+        <span className="scroll-cue absolute inset-x-0 top-0 h-4 bg-primary" />
+      </span>
+    </a>
   </section>
 );
 
