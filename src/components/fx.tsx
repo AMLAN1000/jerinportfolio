@@ -55,7 +55,7 @@ export const Tilt = ({ children, className = "" }: { children: ReactNode; classN
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateY(-3px)`;
     el.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
     el.style.setProperty("--my", `${(y + 0.5) * 100}%`);
   };
@@ -71,7 +71,7 @@ export const Tilt = ({ children, className = "" }: { children: ReactNode; classN
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), hsl(var(--primary) / 0.10), transparent 70%)" }}
+        style={{ background: "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), hsl(var(--primary) / 0.06), transparent 70%)" }}
         aria-hidden="true"
       />
       <div className="relative">{children}</div>
@@ -104,7 +104,7 @@ export const CursorGlow = () => {
       ref={ref}
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-0 h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-700"
-      style={{ background: "radial-gradient(circle, hsl(var(--primary) / 0.09), transparent 60%)" }}
+      style={{ background: "radial-gradient(circle, hsl(var(--primary) / 0.05), transparent 60%)" }}
     />
   );
 };
@@ -126,7 +126,7 @@ export const ScrollProgress = () => {
     <div
       ref={ref}
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-primary via-accent to-primary"
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-primary/70"
     />
   );
 };
@@ -143,41 +143,10 @@ export const BackToTop = () => {
     <a
       href="#top"
       aria-label="Back to top"
-      className={`no-print fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-1 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+      className={`no-print fixed bottom-6 right-6 z-50 grid h-11 w-11 place-items-center rounded-full border border-border bg-card text-primary shadow-soft transition-all duration-300 hover:-translate-y-1 ${show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
     >
       <ArrowUp />
     </a>
-  );
-};
-
-/** Types out each word, pauses, deletes it, then moves to the next. */
-export const Rotator = ({ words }: { words: readonly string[] }) => {
-  const [i, setI] = useState(0);
-  const [text, setText] = useState(words[0]);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (reducedMotion()) return;
-    const word = words[i];
-    let t: number;
-    if (!deleting && text === word) t = window.setTimeout(() => setDeleting(true), 2200);
-    else if (deleting && text === "") {
-      setDeleting(false);
-      setI((i + 1) % words.length);
-      return;
-    } else
-      t = window.setTimeout(
-        () => setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1)),
-        deleting ? 40 : 75,
-      );
-    return () => window.clearTimeout(t);
-  }, [text, deleting, i, words]);
-
-  return (
-    <span aria-hidden="true" className="whitespace-nowrap">
-      <span className="grad-text">{text}</span>
-      <span className="ml-0.5 inline-block w-[2px] animate-blink bg-primary align-[-0.1em]" style={{ height: "1em" }} />
-    </span>
   );
 };
 
@@ -206,7 +175,7 @@ export const Magnetic = ({ children, className = "" }: { children: ReactNode; cl
     const el = ref.current;
     if (!el || e.pointerType !== "mouse" || reducedMotion()) return;
     const r = el.getBoundingClientRect();
-    el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px)`;
+    el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1)}px)`;
   };
   const leave = () => {
     if (ref.current) ref.current.style.transform = "";
@@ -221,10 +190,10 @@ export const Magnetic = ({ children, className = "" }: { children: ReactNode; cl
 /** Little burst of sparkles from a point on screen — used to celebrate a click. */
 export const sparkleBurst = (x: number, y: number) => {
   if (typeof document === "undefined" || reducedMotion()) return;
-  const colors = ["hsl(var(--primary))", "hsl(var(--accent))", "#f9a8d4", "#fcd34d"];
-  for (let i = 0; i < 14; i++) {
+  const colors = ["hsl(var(--primary))", "hsl(var(--accent))", "hsl(var(--primary) / 0.6)"];
+  for (let i = 0; i < 10; i++) {
     const s = document.createElement("span");
-    const a = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+    const a = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
     const d = 40 + Math.random() * 50;
     const size = 6 + Math.random() * 6;
     s.setAttribute("aria-hidden", "true");

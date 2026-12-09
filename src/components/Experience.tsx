@@ -41,7 +41,7 @@ const Experience = () => {
                     : "border-border/70 bg-card/40 hover:border-primary/30 hover:bg-card/70"
                 }`}
               >
-                <span className={`absolute left-0 top-5 h-10 w-1 rounded-r-full bg-gradient-to-b from-primary to-accent transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
+                <span className={`absolute left-0 top-5 h-10 w-1 rounded-r-full bg-primary transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
                 <span className="block text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{job.period}</span>
                 <span className={`mt-1 block font-display text-xl font-semibold leading-snug ${on ? "text-primary" : ""}`}>{job.role}</span>
                 <span className="mt-0.5 block text-sm text-muted-foreground">{job.company}</span>
@@ -59,8 +59,7 @@ const Experience = () => {
             hidden={i !== active}
             className="card relative overflow-hidden p-7 sm:p-10"
           >
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-primary/15 to-accent/10 blur-2xl" aria-hidden="true" />
-            <div className="relative flex flex-wrap items-start justify-between gap-4">
+                        <div className="relative flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h3 className="text-3xl sm:text-4xl">{job.role}</h3>
                 <p className="mt-1 inline-flex items-center gap-2 text-lg text-primary">

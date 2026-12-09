@@ -4,35 +4,35 @@
 
 @layer base {
   :root {
-    --background: 24 60% 97%;
-    --foreground: 330 28% 15%;
+    --background: 32 33% 97%;
+    --foreground: 340 14% 16%;
     --card: 0 0% 100%;
-    --primary: 338 58% 46%;
-    --primary-foreground: 0 0% 100%;
-    --accent: 282 36% 50%;
-    --secondary: 345 70% 94%;
-    --secondary-foreground: 330 28% 20%;
-    --muted: 345 45% 94%;
-    --muted-foreground: 330 10% 40%;
-    --border: 340 32% 88%;
-    --ring: 338 58% 46%;
-    --shadow: 335 40% 30%;
+    --primary: 346 30% 44%;
+    --primary-foreground: 32 40% 98%;
+    --accent: 22 32% 58%;
+    --secondary: 345 28% 94%;
+    --secondary-foreground: 340 14% 22%;
+    --muted: 30 20% 93%;
+    --muted-foreground: 340 6% 42%;
+    --border: 340 12% 88%;
+    --ring: 346 30% 44%;
+    --shadow: 340 20% 25%;
   }
 
   .dark {
-    --background: 330 22% 7%;
-    --foreground: 340 30% 94%;
-    --card: 330 18% 10%;
-    --primary: 340 80% 76%;
-    --primary-foreground: 330 25% 9%;
-    --accent: 275 65% 80%;
-    --secondary: 330 20% 14%;
-    --secondary-foreground: 340 30% 94%;
-    --muted: 330 16% 15%;
-    --muted-foreground: 335 12% 70%;
-    --border: 330 14% 20%;
-    --ring: 340 80% 76%;
-    --shadow: 330 40% 2%;
+    --background: 340 10% 8%;
+    --foreground: 30 20% 92%;
+    --card: 340 9% 11%;
+    --primary: 346 34% 74%;
+    --primary-foreground: 340 12% 9%;
+    --accent: 24 30% 70%;
+    --secondary: 340 9% 15%;
+    --secondary-foreground: 30 20% 92%;
+    --muted: 340 8% 14%;
+    --muted-foreground: 340 5% 66%;
+    --border: 340 7% 20%;
+    --ring: 346 34% 74%;
+    --shadow: 340 30% 2%;
   }
 }
 
@@ -52,23 +52,35 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-secondary/80 px-3.5 py-1 text-[12px] font-medium uppercase tracking-[0.16em] text-primary; }
-  .grad-text { @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent; }
-  .card { @apply rounded-3xl border border-border/80 bg-card/75 shadow-soft backdrop-blur-sm; }
+  .eyebrow { @apply inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.2em] text-primary; }
+  .accent-text { @apply text-primary; }
+  .card { @apply rounded-3xl border border-border/80 bg-card/80 shadow-soft; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-all duration-300; }
-  .btn-primary { @apply btn bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-glow hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_hsl(var(--primary)/0.65)]; }
-  .btn-ghost { @apply btn border border-foreground/15 bg-card/60 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary; }
+  .btn-primary { @apply btn bg-foreground text-background hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-glow; }
+  .btn-ghost { @apply btn border border-foreground/15 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary; }
   .link { @apply underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary; }
   .field { @apply w-full rounded-2xl border border-border bg-background/70 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-4 focus:ring-primary/10; }
 }
 
 /* Scroll reveal: content is in the prerendered HTML; hiding only applies once JS runs. */
-.js .reveal { opacity: 0; transform: translateY(18px); filter: blur(4px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+.js .reveal { opacity: 0; transform: translateY(16px); filter: blur(2px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
 .js .reveal.in { opacity: 1; transform: none; filter: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; filter: none; } }
 
 /* Soft dotted texture behind the page */
-.texture { background-image: radial-gradient(hsl(var(--primary) / 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+.texture { background-image: radial-gradient(hsl(var(--primary) / 0.07) 1px, transparent 1px); background-size: 24px 24px; }
+
+/* Animated underline for text links */
+.uline { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .4s ease, color .3s; }
+.uline:hover { background-size: 100% 1px; }
+
+/* Botanical line art draws itself in */
+.draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .draw path { stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.45,.05,.3,1) forwards; }
+.js .draw path:nth-child(2n) { animation-delay: .35s; }
+.js .draw path:nth-child(3n) { animation-delay: .7s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .js .draw path { animation: none; stroke-dashoffset: 0; } }
 
 @media print { header, .no-print { display: none !important; } }
 

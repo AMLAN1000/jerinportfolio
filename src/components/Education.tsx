@@ -12,7 +12,7 @@ const Education = () => (
           <Reveal as="article" key={e.school} delay={i * 90}>
             <Tilt className="card h-full p-7 sm:p-9">
               <div className="flex items-start justify-between gap-4">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-primary/15 to-accent/15 text-primary">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-primary">
                   <Cap />
                 </span>
                 <span className="rounded-full bg-secondary px-3 py-1 text-[13px] font-medium text-secondary-foreground">{e.period}</span>
@@ -22,7 +22,7 @@ const Education = () => (
               <p className="text-sm text-muted-foreground">{e.location}</p>
               <p className="mt-7 flex items-baseline gap-2 border-t border-border pt-5">
                 <span className="font-display text-5xl font-semibold">
-                  <span className="grad-text"><CountUp value={parseFloat(score)} /></span>
+                  <span className="accent-text"><CountUp value={parseFloat(score)} /></span>
                 </span>
                 <span className="text-muted-foreground">/ {out} {label}</span>
               </p>

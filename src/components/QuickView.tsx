@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { links, openTo, profile, quickView } from "@/data/profile";
-import { Download, Linkedin, Mail, Sparkle } from "./icons";
+import { Download, Linkedin, Mail } from "./icons";
 
 const EVENT = "open-quick-view";
 /** Open the recruiter quick view from any button on the page. */
@@ -36,7 +36,7 @@ const QuickView = () => {
       <div className="max-h-[85vh] overflow-y-auto p-7 sm:p-9">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow"><Sparkle width={12} height={12} /> Recruiter quick view</p>
+            <p className="eyebrow"><span className="h-px w-6 bg-primary/50" aria-hidden="true" /> Profile at a glance</p>
             <h2 id="qv-title" className="mt-4 text-3xl sm:text-4xl">
               {profile.name}
             </h2>
@@ -56,7 +56,7 @@ const QuickView = () => {
           ))}
         </dl>
 
-        <p className="mt-6 text-sm font-medium">Open to roles such as</p>
+        <p className="mt-6 text-sm font-medium">Areas of interest</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {openTo.map((r) => (
             <li key={r} className="rounded-full bg-secondary px-3 py-1 text-[13px] text-secondary-foreground">{r}</li>
@@ -64,7 +64,7 @@ const QuickView = () => {
         </ul>
 
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href={`mailto:${profile.email}?subject=${encodeURIComponent("Interview invitation")}`} className="btn-primary"><Mail width={18} height={18} /> Invite to interview</a>
+          <a href={`mailto:${profile.email}`} className="btn-primary"><Mail width={18} height={18} /> Email me</a>
           <a href={profile.cv} download className="btn-ghost"><Download width={18} height={18} /> Full CV</a>
           <a href={links.linkedin} target="_blank" rel="noopener noreferrer me" className="btn-ghost"><Linkedin width={18} height={18} /> LinkedIn</a>
         </div>

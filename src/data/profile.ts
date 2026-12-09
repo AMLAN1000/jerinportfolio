@@ -13,11 +13,10 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   email: "jarinazaz@gmail.com",
   cv: "/Jannatul_Ferdous_Jerin_CV.pdf",
-  availability: "Available for hire · Customer Relations roles",
-  headline: "Customer relations professional who keeps clients happy and orders on track.",
-  roles: ["Client Relations", "Customer Care", "Order Coordination", "English Consulting"],
+  availability: "Open to new opportunities",
+  headline: "Thoughtful client care, from first inquiry to final delivery.",
   intro:
-    "Customer Relationship Officer with hands-on experience in client care, order coordination and sales support. I'm looking for a full-time role where clear, caring communication in English and Bengali makes a difference for your customers.",
+    "I'm a client relations professional based in Dhaka, with experience in customer relationship management, order coordination and sales support. I communicate clearly in English and Bengali, and I care about every customer feeling heard.",
   summary:
     "Organized, proactive and detail-oriented professional with a Bachelor's degree in English and hands-on experience in customer relations, order coordination and one-to-one client consulting. I manage schedules, respond to inquiries, keep records and reports accurate, and handle sensitive information with care. Fluent in English and Bengali, I communicate clearly and calmly, and I enjoy turning customer concerns into resolved, satisfied relationships.",
   languages: [
@@ -26,7 +25,7 @@ export const profile = {
   ],
 };
 
-/** Roles she is applying for: shown in the contact section and the recruiter summary. */
+/** Areas of interest: shown in the contact section and the profile summary. */
 export const openTo = [
   "Customer Relationship Officer",
   "Client Service Executive",
@@ -37,7 +36,7 @@ export const openTo = [
 
 /** Recruiter quick view: the CV in 30 seconds. */
 export const quickView = [
-  { k: "Looking for", v: "Full-time customer relations, client service or coordination role" },
+  { k: "Interested in", v: "Customer relations, client service and coordination roles" },
   { k: "Experience", v: "Customer Relationship Officer at Fatiha Venture Ltd.; nearly 4 years as an independent English consultant" },
   { k: "Education", v: "B.A. in English, East West University (CGPA 3.39)" },
   { k: "Languages", v: "English (fluent, verbal & written), Bengali (native)" },
@@ -57,8 +56,7 @@ export const facts = [
   { k: "Languages", v: "English & Bengali" },
 ];
 
-/** Small floating badges around the hero monogram. */
-export const highlights = ["4+ years with clients", "B.A. in English", "Bilingual EN · BN"] as const;
+
 
 export const strengths = [
   {

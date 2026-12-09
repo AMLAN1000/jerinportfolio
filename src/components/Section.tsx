@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./fx";
-import { Sparkle } from "./icons";
 
 type Props = {
   id: string;
@@ -18,11 +17,12 @@ const Section = ({ id, eyebrow, title, accent, intro, children, className = "" }
     <div className="wrap">
       <Reveal className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">
-          <Sparkle width={12} height={12} />
+          <span className="h-px w-6 bg-primary/50" aria-hidden="true" />
           {eyebrow}
+          <span className="h-px w-6 bg-primary/50" aria-hidden="true" />
         </p>
         <h2 id={`${id}-title`} className="mt-5 text-4xl leading-[1.08] sm:text-[3.4rem]">
-          {title} {accent && <em className="grad-text pr-1 font-medium">{accent}</em>}
+          {title} {accent && <em className="accent-text pr-1 font-medium">{accent}</em>}
         </h2>
         {intro && <p className="mt-4 text-muted-foreground">{intro}</p>}
       </Reveal>

@@ -22,7 +22,7 @@ const Skills = () => {
                 onClick={() => setFilter(f)}
                 className={`rounded-full px-4 py-2 text-[14px] font-medium transition-all duration-300 ${
                   on
-                    ? "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-glow"
+                    ? "bg-foreground text-background"
                     : "border border-border bg-card/60 text-muted-foreground hover:border-primary/40 hover:text-primary"
                 }`}
               >
@@ -43,8 +43,8 @@ const Skills = () => {
                   key={it}
                   title={g.title}
                   className={`cursor-default rounded-full border px-4 py-2 text-[15px] transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-soft ${
-                    dim ? "scale-95 border-border/50 opacity-30" : "border-primary/20 bg-secondary/60"
-                  } ${!dim && filter !== "All" ? "border-primary/50 text-primary shadow-soft" : ""}`}
+                    dim ? "scale-95 border-border/50 opacity-30" : "border-border bg-background/60"
+                  } ${!dim && filter !== "All" ? "!border-primary/50 !bg-secondary text-primary" : ""}`}
                 >
                   {it}
                 </li>
