@@ -44,7 +44,7 @@ const Experience = () => {
             <Reveal
               as="li"
               key={job.company}
-              className="relative grid gap-3 pb-16 pl-9 last:pb-2 md:grid-cols-[210px_minmax(0,1fr)] md:gap-[70px] md:pl-0"
+              className="relative grid gap-3 pb-12 pl-9 last:pb-2 sm:pb-16 md:grid-cols-[210px_minmax(0,1fr)] md:gap-[70px] md:pl-0"
             >
               <span
                 className="tl-dot absolute left-0 top-[9px] h-[11px] w-[11px] rounded-full border-2 border-primary bg-background md:left-[239px]"
@@ -55,11 +55,11 @@ const Experience = () => {
                 <p className="mt-1 text-sm text-muted-foreground">{job.location}</p>
               </div>
               <div>
-                <h3 className="text-[1.9rem] leading-tight sm:text-[2.2rem]">{job.role}</h3>
+                <h3 className="text-[1.7rem] leading-tight sm:text-[2.2rem]">{job.role}</h3>
                 <p className="mt-1 text-[16px] font-medium text-foreground/75">{job.company}</p>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-5 space-y-3 sm:mt-6">
                   {job.points.map((p) => (
-                    <li key={p} className="relative pl-6 text-[16px] leading-relaxed text-foreground/85">
+                    <li key={p} className="relative pl-6 text-[15.5px] leading-relaxed sm:text-[16px] text-foreground/85">
                       <span className="absolute left-0 top-[0.8em] h-px w-3 bg-primary/70" aria-hidden="true" />
                       {p}
                     </li>
