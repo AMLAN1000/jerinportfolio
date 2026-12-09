@@ -1,7 +1,7 @@
 import { education, experience, links, profile } from "@/data/profile";
-import { Magnetic, Tilt } from "./fx";
+import { Magnetic } from "./fx";
 import { openQuickView } from "./QuickView";
-import { ArrowRight, Briefcase, Cap, Download, Globe, Linkedin, Mail, Pin } from "./icons";
+import { ArrowRight, Download, Linkedin, Mail } from "./icons";
 
 /** Fine-line botanical sprig. Each path draws itself in on load (see .draw in index.css). */
 export const Sprig = ({ className = "" }: { className?: string }) => (
@@ -20,39 +20,33 @@ const job = experience[0];
 const degree = education[0];
 
 const rows = [
-  { icon: Briefcase, k: "Most recent", v: `${job.role.replace(/ \(.*\)/, "")}, ${job.company}` },
-  { icon: Cap, k: "Education", v: `${degree.degree}, ${degree.school}` },
-  { icon: Globe, k: "Languages", v: profile.languages.map((l) => l.name).join(" & ") },
-  { icon: Pin, k: "Based in", v: profile.location },
+  { k: "Most recent", v: `${job.role.replace(/ \(.*\)/, "")}, ${job.company}` },
+  { k: "Education", v: `${degree.degree}, ${degree.school}` },
+  { k: "Languages", v: profile.languages.map((l) => l.name).join(" & ") },
+  { k: "Based in", v: profile.location },
 ];
 
-/** Profile card resting on a second "sheet", like a printed CV. */
+/** Flat profile panel: label/value rows separated by hairlines, like the header block of a printed CV. */
 const ProfileCard = () => (
-  <div className="relative mx-auto w-full max-w-[430px] lg:mx-0 lg:ml-auto">
-    <Sprig className="absolute -right-8 -top-20 h-56 w-44 rotate-[18deg] text-primary/40" />
-    <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2.5deg] rounded-[2rem] border border-border bg-secondary/70" aria-hidden="true" />
-    <Tilt className="card relative !rounded-[2rem] !bg-card p-7 sm:p-8">
-      <div className="flex items-center justify-between gap-3">
+  <div className="rise relative mx-auto w-full max-w-[430px] lg:mx-0 lg:ml-auto" style={{ animationDelay: ".45s" }}>
+    <Sprig className="absolute -right-6 -top-24 h-56 w-44 rotate-[18deg] text-primary/35" />
+    <div className="relative rounded-xl border border-border bg-card/90 px-7 py-6 backdrop-blur-sm sm:px-8">
+      <div className="flex items-center justify-between gap-3 pb-5">
         <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Profile</p>
-        <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-[12.5px]">
+        <p className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/70" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </span>
           {profile.availability}
         </p>
       </div>
 
-      <dl className="mt-6 space-y-4">
-        {rows.map(({ icon: Icon, k, v }) => (
-          <div key={k} className="flex gap-3.5">
-            <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
-              <Icon width={17} height={17} />
-            </span>
-            <div>
-              <dt className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
-              <dd className="text-[15px] leading-snug">{v}</dd>
-            </div>
+      <dl>
+        {rows.map(({ k, v }, i) => (
+          <div key={k} className="rise grid grid-cols-[104px_minmax(0,1fr)] gap-4 border-t border-border py-3.5" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
+            <dt className="pt-0.5 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
+            <dd className="text-[15px] leading-snug">{v}</dd>
           </div>
         ))}
       </dl>
@@ -60,12 +54,14 @@ const ProfileCard = () => (
       <button
         type="button"
         onClick={openQuickView}
-        className="group/btn mt-7 flex w-full items-center justify-between rounded-2xl bg-secondary px-5 py-3.5 text-[15px] font-medium transition-colors hover:bg-foreground hover:text-background"
+        className="group/btn flex w-full items-center justify-between border-t border-border pt-5 text-[15px] font-medium transition-colors hover:text-primary"
       >
-        Profile at a glance
-        <ArrowRight width={18} height={18} className="transition-transform group-hover/btn:translate-x-1" />
+        <span className="uline">Profile at a glance</span>
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-border transition-all duration-300 group-hover/btn:border-primary group-hover/btn:bg-primary group-hover/btn:text-primary-foreground">
+          <ArrowRight width={16} height={16} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+        </span>
       </button>
-    </Tilt>
+    </div>
   </div>
 );
 
@@ -78,18 +74,22 @@ const Hero = () => (
     </div>
 
     <div className="wrap">
-      <p className="eyebrow">
+      <p className="eyebrow rise">
         <span className="h-px w-8 bg-primary/50" aria-hidden="true" />
         <span>{profile.role}<span className="hidden sm:inline"> · {profile.location}</span></span>
       </p>
       {/* Full name on a single line, sized to the viewport so it never wraps. */}
       <h1 id="hero-title" className="mt-6 whitespace-nowrap text-[clamp(1.9rem,8.6vw,8rem)] leading-none tracking-[-0.01em]">
-        {profile.firstNames} <em className="accent-text font-medium">{profile.lastName}</em>
+        <span className="mask mask-rise">
+          <span>
+            {profile.firstNames} <em className="accent-text font-medium">{profile.lastName}</em>
+          </span>
+        </span>
       </h1>
-      <div className="mt-8 h-px w-full bg-gradient-to-r from-border via-border to-transparent" aria-hidden="true" />
+      <div className="line-in mt-8 h-px w-full bg-gradient-to-r from-border via-border to-transparent" aria-hidden="true" />
 
       <div className="mt-12 grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-20">
-        <div>
+        <div className="rise" style={{ animationDelay: ".3s" }}>
           <p className="max-w-xl font-display text-[1.75rem] font-medium italic leading-snug text-foreground/85 sm:text-[2.1rem]">
             {profile.headline}
           </p>

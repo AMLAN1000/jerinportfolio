@@ -1,53 +1,56 @@
 import Section from "./Section";
-import { Reveal, Tilt } from "./fx";
-import { Chat, Flow, Heart } from "./icons";
+import { Reveal } from "./fx";
 import { facts, profile, strengths } from "@/data/profile";
 
-const icons = { heart: Heart, flow: Flow, chat: Chat };
+// Lead with the first sentence of the summary, set in the serif.
+const [lead, ...rest] = profile.summary.split(/(?<=\.)\s+/);
 
 const About = () => (
-  <Section id="about" eyebrow="About me" title="A little" accent="about me">
-    <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <Reveal className="card relative overflow-hidden p-8 sm:p-10">
-        <span className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] italic leading-none text-primary/[0.07]" aria-hidden="true">
-          “
-        </span>
-        <p className="relative text-[17.5px] leading-relaxed text-foreground/85">{profile.summary}</p>
-        <p className="relative mt-6 font-script text-3xl text-primary">— Jerin</p>
+  <Section id="about" eyebrow="About" title="A little" accent="about me">
+    <div className="grid gap-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-20">
+      <Reveal>
+        <p className="font-display text-[1.7rem] font-medium leading-[1.35] sm:text-[2rem]">{lead}</p>
+        <p className="mt-6 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground">{rest.join(" ")}</p>
+        <p className="mt-8 font-script text-4xl text-primary">Jerin</p>
       </Reveal>
 
-      <Reveal delay={100}>
-        <dl className="grid h-full grid-cols-2 gap-4">
-          {facts.map((f) => (
-            <div key={f.k} className="card flex flex-col justify-center p-5 transition-colors hover:border-primary/40">
-              <dt className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{f.k}</dt>
-              <dd className="mt-2 font-display text-xl font-semibold leading-snug">{f.v}</dd>
+      <Reveal delay={120}>
+        <dl>
+          {facts.map((f, i) => (
+            <div
+              key={f.k}
+              className={`group grid grid-cols-[130px_minmax(0,1fr)] items-baseline gap-4 py-4 ${i ? "border-t border-border" : ""}`}
+            >
+              <dt className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{f.k}</dt>
+              <dd className="font-display text-[1.3rem] font-semibold leading-snug transition-transform duration-300 group-hover:translate-x-1">{f.v}</dd>
             </div>
           ))}
         </dl>
       </Reveal>
     </div>
 
-    <Reveal className="mt-16 text-center">
-      <h3 className="text-3xl sm:text-4xl">What I <em className="accent-text pr-1 font-medium">bring</em></h3>
-      <p className="mt-2 text-muted-foreground">The strengths I rely on in every client-facing role.</p>
+    <Reveal className="mt-24">
+      <div className="flex items-baseline justify-between gap-6">
+        <h3 className="text-3xl sm:text-4xl">
+          What I <em className="accent-text font-medium">bring</em>
+        </h3>
+        <p className="hidden text-sm text-muted-foreground sm:block">Strengths I rely on in every client-facing role</p>
+      </div>
+      <ol className="mt-8 grid md:grid-cols-3">
+        {strengths.map((s, i) => (
+          <li key={s.title} className={`group relative pb-8 pt-7 md:pr-10 ${i ? "md:border-l md:border-border md:pl-10" : ""}`}>
+            <div className="rule absolute inset-x-0 top-0 h-px bg-border" aria-hidden="true" />
+            <div
+              className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100"
+              aria-hidden="true"
+            />
+            <span className="text-[13px] font-medium tabular-nums tracking-[0.14em] text-primary">0{i + 1}</span>
+            <h4 className="mt-4 font-display text-[1.65rem] font-semibold">{s.title}</h4>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-muted-foreground">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </Reveal>
-    <ul className="mt-8 grid gap-6 md:grid-cols-3">
-      {strengths.map((s, i) => {
-        const Icon = icons[s.icon];
-        return (
-          <Reveal as="li" key={s.title} delay={i * 90}>
-            <Tilt className="card h-full p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                <Icon />
-              </span>
-              <h3 className="mt-5 text-2xl">{s.title}</h3>
-              <p className="mt-2 text-[15px] text-muted-foreground">{s.text}</p>
-            </Tilt>
-          </Reveal>
-        );
-      })}
-    </ul>
   </Section>
 );
 

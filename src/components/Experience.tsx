@@ -1,87 +1,75 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef } from "react";
 import Section from "./Section";
 import { Reveal } from "./fx";
-import { Briefcase, Check, Pin } from "./icons";
 import { experience } from "@/data/profile";
 
-/** Tabbed experience: pick a role on the left, read the details on the right. All panels stay in the HTML. */
+/** Vertical timeline. The line fills as the reader scrolls; each dot fills when its role comes into view. */
 const Experience = () => {
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const wrap = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLDivElement>(null);
 
-  const onKey = (e: KeyboardEvent) => {
-    const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-    if (!dir) return;
-    e.preventDefault();
-    const next = (active + dir + experience.length) % experience.length;
-    setActive(next);
-    tabs.current[next]?.focus();
-  };
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrap.current;
+      if (!el || !fill.current) return;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - r.top) / r.height));
+      fill.current.style.transform = `scaleY(${p})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
-    <Section id="experience" eyebrow="Experience" title="Work" accent="experience" intro="Hands-on experience looking after customers, keeping orders moving and reporting results. Select a role to see the details.">
-      <Reveal className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div role="tablist" aria-label="Roles" aria-orientation="vertical" className="flex gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
-          {experience.map((job, i) => {
-            const on = i === active;
-            return (
-              <button
-                key={job.company}
-                ref={(el) => (tabs.current[i] = el)}
-                role="tab"
-                id={`tab-${i}`}
-                aria-selected={on}
-                aria-controls={`panel-${i}`}
-                tabIndex={on ? 0 : -1}
-                onClick={() => setActive(i)}
-                onKeyDown={onKey}
-                className={`relative min-w-[240px] rounded-3xl border p-5 text-left transition-all duration-300 ${
-                  on
-                    ? "border-primary/40 bg-card shadow-soft"
-                    : "border-border/70 bg-card/40 hover:border-primary/30 hover:bg-card/70"
-                }`}
-              >
-                <span className={`absolute left-0 top-5 h-10 w-1 rounded-r-full bg-primary transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
-                <span className="block text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{job.period}</span>
-                <span className={`mt-1 block font-display text-xl font-semibold leading-snug ${on ? "text-primary" : ""}`}>{job.role}</span>
-                <span className="mt-0.5 block text-sm text-muted-foreground">{job.company}</span>
-              </button>
-            );
-          })}
+    <Section
+      id="experience"
+      eyebrow="Experience"
+      title="Work"
+      accent="experience"
+      intro="Hands-on experience looking after customers, keeping orders moving and reporting results."
+    >
+      <div ref={wrap} className="relative">
+        {/* the line: grey track + primary fill */}
+        <div className="absolute bottom-2 left-[5px] top-2 w-px bg-border md:left-[244px]" aria-hidden="true">
+          <div ref={fill} className="h-full w-px origin-top scale-y-0 bg-primary" />
         </div>
 
-        {experience.map((job, i) => (
-          <article
-            key={job.company}
-            role="tabpanel"
-            id={`panel-${i}`}
-            aria-labelledby={`tab-${i}`}
-            hidden={i !== active}
-            className="card relative overflow-hidden p-7 sm:p-10"
-          >
-                        <div className="relative flex flex-wrap items-start justify-between gap-4">
+        <ol>
+          {experience.map((job) => (
+            <Reveal
+              as="li"
+              key={job.company}
+              className="relative grid gap-3 pb-16 pl-9 last:pb-2 md:grid-cols-[210px_minmax(0,1fr)] md:gap-[70px] md:pl-0"
+            >
+              <span
+                className="tl-dot absolute left-0 top-[9px] h-[11px] w-[11px] rounded-full border-2 border-primary bg-background md:left-[239px]"
+                aria-hidden="true"
+              />
+              <div className="md:pt-1 md:text-right">
+                <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-primary">{job.period}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{job.location}</p>
+              </div>
               <div>
-                <h3 className="text-3xl sm:text-4xl">{job.role}</h3>
-                <p className="mt-1 inline-flex items-center gap-2 text-lg text-primary">
-                  <Briefcase width={18} height={18} /> {job.company}
-                </p>
+                <h3 className="text-[1.9rem] leading-tight sm:text-[2.2rem]">{job.role}</h3>
+                <p className="mt-1 text-[16px] font-medium text-foreground/75">{job.company}</p>
+                <ul className="mt-6 space-y-3">
+                  {job.points.map((p) => (
+                    <li key={p} className="relative pl-6 text-[16px] leading-relaxed text-foreground/85">
+                      <span className="absolute left-0 top-[0.8em] h-px w-3 bg-primary/70" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="text-sm text-muted-foreground sm:text-right">
-                <p className="rounded-full bg-secondary px-3 py-1 font-medium text-secondary-foreground">{job.period}</p>
-                <p className="mt-2 inline-flex items-center gap-1.5"><Pin width={14} height={14} /> {job.location}</p>
-              </div>
-            </div>
-            <ul className="relative mt-7 space-y-3.5">
-              {job.points.map((p) => (
-                <li key={p} className="flex gap-3 text-[16px] text-foreground/85">
-                  <Check className="mt-1 shrink-0 text-primary" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </Reveal>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 };
