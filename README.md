@@ -72,3 +72,4 @@ npm i -g vercel
 vercel          # first run: log in and link the project (preview deploy)
 vercel --prod   # production deploy
 ```
+# jerinportfolio
