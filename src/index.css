@@ -4,57 +4,76 @@
 
 @layer base {
   :root {
-    --background: 42 27% 95%;
-    --foreground: 30 12% 8%;
-    --primary: 168 62% 22%;
-    --primary-foreground: 42 30% 97%;
-    --secondary: 40 20% 90%;
-    --secondary-foreground: 30 12% 8%;
-    --muted: 40 20% 90%;
-    --muted-foreground: 30 7% 36%;
-    --border: 38 14% 80%;
-    --ring: 168 62% 22%;
+    --background: 24 60% 97%;
+    --foreground: 330 28% 15%;
+    --card: 0 0% 100%;
+    --primary: 338 58% 46%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 282 36% 50%;
+    --secondary: 345 70% 94%;
+    --secondary-foreground: 330 28% 20%;
+    --muted: 345 45% 94%;
+    --muted-foreground: 330 10% 40%;
+    --border: 340 32% 88%;
+    --ring: 338 58% 46%;
+    --shadow: 335 40% 30%;
   }
 
   .dark {
-    --background: 30 9% 7%;
-    --foreground: 40 22% 92%;
-    --primary: 162 48% 58%;
-    --primary-foreground: 30 9% 7%;
-    --secondary: 30 7% 14%;
-    --secondary-foreground: 40 22% 92%;
-    --muted: 30 7% 14%;
-    --muted-foreground: 36 9% 64%;
-    --border: 30 6% 20%;
-    --ring: 162 48% 58%;
+    --background: 330 22% 7%;
+    --foreground: 340 30% 94%;
+    --card: 330 18% 10%;
+    --primary: 340 80% 76%;
+    --primary-foreground: 330 25% 9%;
+    --accent: 275 65% 80%;
+    --secondary: 330 20% 14%;
+    --secondary-foreground: 340 30% 94%;
+    --muted: 330 16% 15%;
+    --muted-foreground: 335 12% 70%;
+    --border: 330 14% 20%;
+    --ring: 340 80% 76%;
+    --shadow: 330 40% 2%;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; color-scheme: light; }
   html.dark { color-scheme: dark; }
-  body { @apply bg-background font-sans text-foreground antialiased; overflow-x: hidden; font-size: 17px; line-height: 1.65; }
-  h1, h2, h3 { @apply font-display font-normal; letter-spacing: -0.015em; }
-  ::selection { background: hsl(var(--primary) / 0.25); }
-  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+  body { @apply bg-background font-sans text-foreground antialiased; overflow-x: hidden; font-size: 17px; line-height: 1.7; }
+  h1, h2, h3 { @apply font-display font-semibold; letter-spacing: -0.01em; }
+  ::selection { background: hsl(var(--primary) / 0.22); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .label { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground; }
-  .ulink { @apply underline decoration-foreground/30 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-primary; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-colors; }
-  .btn-primary { @apply btn bg-foreground text-background hover:bg-primary hover:text-primary-foreground; }
-  .btn-outline { @apply btn border border-foreground/25 hover:border-foreground; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-secondary/80 px-3.5 py-1 text-[12px] font-medium uppercase tracking-[0.16em] text-primary; }
+  .grad-text { @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent; }
+  .card { @apply rounded-3xl border border-border/80 bg-card/75 shadow-soft backdrop-blur-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-all duration-300; }
+  .btn-primary { @apply btn bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-glow hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_hsl(var(--primary)/0.65)]; }
+  .btn-ghost { @apply btn border border-foreground/15 bg-card/60 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary; }
+  .link { @apply underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary; }
+  .field { @apply w-full rounded-2xl border border-border bg-background/70 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-4 focus:ring-primary/10; }
 }
 
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+/* Scroll reveal: content is in the prerendered HTML; hiding only applies once JS runs. */
+.js .reveal { opacity: 0; transform: translateY(18px); filter: blur(4px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; filter: none; } }
 
-@media print { nav, .no-print { display: none !important; } }
+/* Soft dotted texture behind the page */
+.texture { background-image: radial-gradient(hsl(var(--primary) / 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+
+@media print { header, .no-print { display: none !important; } }
+
+/* Quick view dialog entrance */
+dialog.qv[open] { animation: qv-in .35s cubic-bezier(.2,.7,.2,1); }
+dialog.qv[open]::backdrop { animation: qv-fade .35s ease; }
+@keyframes qv-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes qv-fade { from { opacity: 0; } to { opacity: 1; } }

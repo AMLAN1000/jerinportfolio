@@ -56,11 +56,11 @@ Each push to `main` redeploys the site on Vercel automatically.
    | Build Command | `npm run build` |
    | Output Directory | `dist` |
    | Install Command | `npm install` |
-4. **Environment Variables**: add `VITE_SITE_URL` with your final address, e.g. `https://jannatul-ferdous-jerin.vercel.app` (no trailing slash). If you leave it out, the value in `.env` is used.
+4. **Environment Variables**: add `VITE_SITE_URL` with your final address, e.g. `https://jerinportfolio-ten.vercel.app` (no trailing slash). If you leave it out, the value in `.env` is used.
 5. Click **Deploy**. About a minute later the site is live at `https://<project-name>.vercel.app`.
 
 ### After the first deploy
-- **Project name / URL**: under *Settings → General* you can rename the project. Rename it to `jannatul-ferdous-jerin` to get `jannatul-ferdous-jerin.vercel.app`, the address already set in `.env`. If you use a different address, update `VITE_SITE_URL` (in Vercel and in `.env`) and redeploy so the canonical link, share image and sitemap point to it.
+- **Project name / URL**: under *Settings → General* you can rename the project. If you use a different address, update `VITE_SITE_URL` (in Vercel and in `.env`) and redeploy so the canonical link, share image and sitemap point to it.
 - **Custom domain** (optional): *Settings → Domains → Add*. Follow the DNS records Vercel shows, then set `VITE_SITE_URL` to the new domain and redeploy.
 - **Analytics & Speed Insights**: the code already includes them. Switch them on from the project's *Analytics* and *Speed Insights* tabs.
 - **Google Search**: add the site in [Google Search Console](https://search.google.com/search-console) and submit `https://<your-domain>/sitemap.xml`.

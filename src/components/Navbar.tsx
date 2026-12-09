@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { navItems, profile } from "@/data/profile";
+import { Download, Moon, Sun } from "./icons";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -12,7 +13,7 @@ const Navbar = () => {
   useEffect(() => {
     setMounted(true);
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      setScrolled(window.scrollY > 12);
       if (window.scrollY < 300) setActive("");
     };
     onScroll();
@@ -34,16 +35,27 @@ const Navbar = () => {
   const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "border-b border-border bg-background/90 backdrop-blur" : "border-b border-transparent"}`}>
-      <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between">
-        <a href="#top" className="text-[15px] font-medium tracking-tight">{profile.name}</a>
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
+      <nav
+        aria-label="Primary"
+        className={`mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border pl-5 pr-2 transition-all duration-500 ${
+          scrolled || open ? "border-border/80 bg-background/80 shadow-soft backdrop-blur-xl" : "border-transparent bg-transparent"
+        }`}
+      >
+        <a href="#top" className="font-script text-[1.75rem] leading-none text-primary" aria-label={`${profile.name}, back to top`}>
+          Jerin
+        </a>
 
-        <ul className="hidden items-center gap-7 text-sm lg:flex">
+        <ul className="hidden items-center gap-1 text-[14px] lg:flex">
           {navItems.map((n) => {
             const on = active === n.href.slice(1);
             return (
               <li key={n.href}>
-                <a href={n.href} aria-current={on ? "true" : undefined} className={`pb-1 transition-colors hover:text-primary ${on ? "border-b border-primary text-foreground" : "text-muted-foreground"}`}>
+                <a
+                  href={n.href}
+                  aria-current={on ? "true" : undefined}
+                  className={`rounded-full px-4 py-2 transition-colors ${on ? "bg-secondary text-primary" : "text-muted-foreground hover:text-foreground"}`}
+                >
                   {n.label}
                 </a>
               </li>
@@ -51,29 +63,49 @@ const Navbar = () => {
           })}
         </ul>
 
-        <div className="flex items-center gap-4 text-sm">
-          <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="text-muted-foreground transition-colors hover:text-primary">
-            {dark ? "Light" : "Dark"}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setTheme(dark ? "light" : "dark")}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-all hover:rotate-12 hover:bg-secondary hover:text-primary"
+          >
+            {dark ? <Sun /> : <Moon />}
           </button>
-          <a href={profile.cv} download className="hidden rounded-md border border-foreground/25 px-3.5 py-1.5 font-medium transition-colors hover:border-foreground sm:inline-block">
-            CV ↓
+          <a href={profile.cv} download className="btn-primary hidden !px-4 !py-2 !text-[14px] sm:inline-flex">
+            <Download width={16} height={16} /> CV
           </a>
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu" className="lg:hidden">
-            {open ? "Close" : "Menu"}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid h-10 w-10 place-items-center rounded-full hover:bg-secondary lg:hidden"
+          >
+            <span className="relative block h-3 w-5" aria-hidden="true">
+              <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-border bg-background lg:hidden">
-          <ul className="wrap py-2">
-            {[...navItems, { label: "Download CV", href: profile.cv }].map((n) => (
-              <li key={n.href} className="border-b border-border last:border-0">
-                <a href={n.href} onClick={() => setOpen(false)} className="block py-3.5 text-lg" {...(n.href.endsWith(".pdf") ? { download: true } : {})}>
+        <div id="mobile-menu" className="card mx-auto mt-2 max-w-5xl p-2 lg:hidden">
+          <ul>
+            {navItems.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-lg hover:bg-secondary hover:text-primary">
                   {n.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a href={profile.cv} download onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-lg text-primary hover:bg-secondary">
+                Download CV
+              </a>
+            </li>
           </ul>
         </div>
       )}
