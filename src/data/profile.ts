@@ -50,10 +50,10 @@ export const links = {
 };
 
 export const facts = [
-  { k: "Most recent role", v: "Customer Relationship Officer" },
-  { k: "Based in", v: "Dhaka, Bangladesh" },
-  { k: "Degree", v: "B.A. in English" },
-  { k: "Languages", v: "English & Bengali" },
+  { k: "Experience", v: "4+ years working with clients" },
+  { k: "Focus", v: "Client relations & order coordination" },
+  { k: "Working style", v: "Organized, proactive, detail-oriented" },
+  { k: "Availability", v: "Open to new opportunities" },
 ];
 
 

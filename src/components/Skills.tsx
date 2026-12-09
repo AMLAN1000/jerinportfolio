@@ -25,14 +25,17 @@ const Skills = () => {
   return (
     <Section id="skills" eyebrow="Skills" title="Skills &" accent="strengths" intro="Select a category to focus on it.">
       <Reveal>
-        <div ref={bar} role="group" aria-label="Filter skills" className="relative flex gap-7 overflow-x-auto border-b border-border">
+        <div ref={bar} role="group" aria-label="Filter skills" className="relative -mx-5 flex gap-6 overflow-x-auto border-b border-border px-5 [scrollbar-width:none] sm:mx-0 sm:gap-7 sm:px-0 [&::-webkit-scrollbar]:hidden">
           {filters.map((f) => (
             <button
               key={f}
               type="button"
               data-f={f}
               aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
+              onClick={(e) => {
+                setFilter(f);
+                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+              }}
               className={`whitespace-nowrap py-3 text-[15px] transition-colors ${filter === f ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               {f}
@@ -46,7 +49,7 @@ const Skills = () => {
         </div>
       </Reveal>
 
-      <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-12 sm:gap-x-10 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-5">
         {skillGroups.map((g, i) => {
           const on = filter === "All" || filter === g.title;
           return (
@@ -55,10 +58,10 @@ const Skills = () => {
                 <div className="relative h-px bg-border">
                   <div className={`absolute inset-0 origin-left bg-primary transition-transform duration-700 ${filter === g.title ? "scale-x-100" : "scale-x-0"}`} />
                 </div>
-                <h3 className="mt-5 font-sans text-[12px] font-medium uppercase tracking-[0.16em] text-primary">{g.title}</h3>
+                <h3 className="mt-4 font-sans text-[11.5px] font-medium uppercase leading-snug tracking-[0.14em] text-primary sm:mt-5 sm:text-[12px] sm:tracking-[0.16em]">{g.title}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {g.items.map((it) => (
-                    <li key={it} className="cursor-default text-[16px] transition-all duration-300 hover:translate-x-1 hover:text-primary">
+                    <li key={it} className="cursor-default text-[15px] leading-snug transition-all sm:text-[16px] duration-300 hover:translate-x-1 hover:text-primary">
                       {it}
                     </li>
                   ))}

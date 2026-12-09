@@ -32,11 +32,11 @@ const Footer = () => {
 
   return (
     <footer className="relative isolate mt-10 overflow-hidden border-t border-border bg-secondary/40">
-      <div className="wrap pt-16 sm:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+      <div className="wrap pt-14 sm:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
             <a href="#top" className="font-script text-5xl leading-none text-primary">Jerin</a>
-            <p className="mt-4 max-w-sm font-display text-2xl font-medium italic leading-snug">
+            <p className="mt-4 max-w-sm font-display text-[1.4rem] font-medium italic leading-snug sm:text-2xl">
               Thank you for stopping by. I'd love to hear from you.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -71,14 +71,14 @@ const Footer = () => {
               <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer me" className="group inline-flex items-center gap-2.5 hover:text-primary"><Linkedin width={17} height={17} className="transition-transform group-hover:-translate-y-0.5" /> <span className="uline">LinkedIn</span></a></li>
               <li><a href={profile.cv} download className="group inline-flex items-center gap-2.5 hover:text-primary"><Download width={17} height={17} className="transition-transform group-hover:translate-y-0.5" /> <span className="uline">Download CV</span></a></li>
             </ul>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3.5 py-1.5 text-[13px] text-muted-foreground">
+            <p className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/70 px-3 py-1.5 text-[12.5px] text-muted-foreground sm:px-3.5 sm:text-[13px]">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-              Dhaka · <DhakaTime /> local time
+              Dhaka · <DhakaTime /><span className="hidden sm:inline"> local time</span>
             </p>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border py-7 text-[13.5px] text-muted-foreground sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border py-7 text-center text-[13px] text-muted-foreground sm:mt-14 sm:flex-row sm:text-left sm:text-[13.5px]">
           <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
           <a href="#top" className="group inline-flex items-center gap-2 hover:text-primary">
             Back to top
