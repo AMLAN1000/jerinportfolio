@@ -20,7 +20,7 @@ const Hero = () => (
   <section
     id="top"
     aria-labelledby="hero-title"
-    className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pb-16 pt-28 [@media(min-height:781px)]:pb-28"
+    className="relative isolate flex flex-col overflow-hidden pb-14 pt-28 sm:pt-32 lg:min-h-[100svh] lg:justify-center lg:pb-16 [@media(min-height:781px)]:lg:pb-28"
   >
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="texture absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)]" />
@@ -57,13 +57,13 @@ const Hero = () => (
           </p>
           <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground">{profile.intro}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a href="#contact" className="btn-primary">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+            <Magnetic className="[&>a]:w-full sm:[&>a]:w-auto">
+              <a href="#contact" className="btn-primary !px-4 sm:!px-6">
                 <Mail width={18} height={18} /> Get in touch
               </a>
             </Magnetic>
-            <a href={profile.cv} download className="btn-ghost">
+            <a href={profile.cv} download className="btn-ghost !px-4 sm:!px-6">
               <Download width={18} height={18} /> Download CV
             </a>
             <a
@@ -78,12 +78,12 @@ const Hero = () => (
           </div>
         </div>
 
-        <div className="hidden lg:block">
-          <dl>
+        <div>
+          <dl className="border-t border-border lg:border-t-0">
             {facts.map((f, i) => (
-              <div key={f.k} className="rise border-t border-border py-3 first:border-t-0 first:pt-0" style={{ animationDelay: `${0.45 + i * 0.12}s` }}>
-                <dt className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-primary">{f.k}</dt>
-                <dd className="mt-1 font-display text-[1.3rem] font-semibold leading-tight">{f.v}</dd>
+              <div key={f.k} className="rise grid grid-cols-[112px_minmax(0,1fr)] gap-x-4 border-t border-border py-3 first:border-t-0 lg:block lg:first:pt-0" style={{ animationDelay: `${0.45 + i * 0.12}s` }}>
+                <dt className="row-span-2 pt-1 text-[11.5px] font-medium uppercase tracking-[0.18em] text-primary lg:pt-0">{f.k}</dt>
+                <dd className="font-display text-[1.2rem] font-semibold leading-tight lg:mt-1 lg:text-[1.3rem]">{f.v}</dd>
                 <dd className="text-[14px] text-muted-foreground">{f.sub}</dd>
               </div>
             ))}
@@ -91,7 +91,7 @@ const Hero = () => (
           <button
             type="button"
             onClick={openQuickView}
-            className="rise group mt-2 inline-flex items-center gap-2 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-primary"
+            className="rise group mt-3 inline-flex items-center lg:mt-2 gap-2 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-primary"
             style={{ animationDelay: ".85s" }}
           >
             <span className="uline">Profile at a glance</span>

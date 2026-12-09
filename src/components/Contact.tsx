@@ -49,7 +49,7 @@ const Contact = () => {
       accent="connect"
       intro="Whether you have a role in mind or a question about my experience, I'd be glad to hear from you."
     >
-      <div className="grid gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
+      <div className="grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
         <Reveal>
           <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Email</p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -66,13 +66,13 @@ const Contact = () => {
             </button>
           </div>
 
-          <ul className="mt-12">
+          <ul className="mt-10 sm:mt-12">
             {rows.map((r) => (
               <li key={r.k} className="border-t border-border">
                 <a
                   href={r.href}
                   {...(r.download ? { download: true } : { target: "_blank", rel: "noopener noreferrer me" })}
-                  className="group grid grid-cols-[110px_minmax(0,1fr)_auto] items-center gap-4 py-4 transition-colors hover:text-primary"
+                  className="group grid grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-4 py-4 transition-colors hover:text-primary sm:grid-cols-[110px_minmax(0,1fr)_auto]"
                 >
                   <span className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{r.k}</span>
                   <span className="text-[16.5px]">{r.v}</span>
@@ -84,14 +84,14 @@ const Contact = () => {
               <button
                 type="button"
                 onClick={openQuickView}
-                className="group grid w-full grid-cols-[110px_minmax(0,1fr)_auto] items-center gap-4 py-4 text-left transition-colors hover:text-primary"
+                className="group grid w-full grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-4 py-4 text-left sm:grid-cols-[110px_minmax(0,1fr)_auto] transition-colors hover:text-primary"
               >
                 <span className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Summary</span>
                 <span className="text-[16.5px]">Profile at a glance</span>
                 <ArrowRight width={18} height={18} className="-translate-x-1 opacity-50 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </button>
             </li>
-            <li className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-y border-border py-4">
+            <li className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 border-y border-border py-4 sm:grid-cols-[110px_minmax(0,1fr)]">
               <span className="pt-0.5 text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Interests</span>
               <span className="text-[15.5px] leading-relaxed text-foreground/85">{openTo.join(" · ")}</span>
             </li>
@@ -115,9 +115,9 @@ const Contact = () => {
               <label htmlFor="c-msg" className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Message</label>
               <textarea id="c-msg" className="line-field min-h-[120px] resize-y" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can I help?" required />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs text-muted-foreground">Opens your email app with the message ready to send.</p>
-              <button type="submit" className="btn-primary">
+            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-center text-xs text-muted-foreground sm:text-left">Opens your email app with the message ready to send.</p>
+              <button type="submit" className="btn-primary w-full sm:w-auto">
                 <Send width={17} height={17} /> Send message
               </button>
             </div>
